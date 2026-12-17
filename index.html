@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เส้นทางสู่วันติดยศ นักเรียนนายสิบตำรวจนครบาล</title>
+<meta name="claude:search" content="เว็บนับถอยหลังสำหรับนักเรียนนายสิบตำรวจ มีนาฬิกาเรียลไทม์ เป้าหมายการฝึกปี 2570 นับวันแบบรวมและไม่รวมวันหยุด และปฏิทินติ๊กทีละวัน">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;600&family=Trirong:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--bg:#fbfaf8;--card:#fff;--ink:#241a1c;--mute:#7d7072;--line:#e9e2df;--red:#741a2b;--gold:#a8822f;--soft:#f6ecee;--hero:#5e1322}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#161012;--card:#1f171a;--ink:#f3ecec;--mute:#a89a9d;--line:#362a2e;--red:#e08a99;--gold:#d7b462;--soft:#33202a;--hero:#4a0f1c}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#161012;--card:#1f171a;--ink:#f3ecec;--mute:#a89a9d;--line:#362a2e;--red:#e08a99;--gold:#d7b462;--soft:#33202a;--hero:#4a0f1c}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:300 15px/1.6 Anuphan,sans-serif}
+main{max-width:680px;margin:auto;padding:0 18px 56px}
+header{background:var(--hero);color:#fff;text-align:center;padding:40px 18px 34px;border-radius:0 0 50% 50%/0 0 34px 34px}
+svg{width:64px;fill:none;stroke:#d9b65c;stroke-width:7}
+h1{font:700 clamp(25px,7vw,38px)/1.45 Trirong,serif;margin:12px 0 4px}
+header p{opacity:.8}
+#clock{font:600 46px/1.2 Anuphan,sans-serif;font-variant-numeric:tabular-nums;color:#e8c970;margin-top:18px}
+h2{font:700 21px Trirong,serif;margin:38px 0 14px}
+.big{text-align:center;padding:30px 0 0}
+.big b{display:block;font:700 clamp(68px,24vw,120px)/1.15 Trirong,serif;color:var(--red)}
+.lv{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:600}
+ol{list-style:none;padding:0}
+li{position:relative;padding:0 0 26px 30px}
+li:before{content:"";position:absolute;left:5px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+li:last-child:before{display:none}
+li i{position:absolute;left:0;top:6px;width:12px;height:12px;border:2px solid var(--gold);border-radius:50%;background:var(--bg)}
+li.past i{background:var(--gold)}
+li.next i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px var(--soft)}
+li strong{font-weight:600;display:block}
+li small{color:var(--mute)}
+.n{display:flex;gap:28px;margin-top:6px}
+.n span{color:var(--mute);font-size:13px}
+.n b{font:700 30px Trirong,serif;color:var(--red);margin-right:5px}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+button{font:400 14px Anuphan,sans-serif;color:var(--ink);background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold)}
+button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.g{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.g em{font-style:normal;color:var(--mute);font-size:12px}
+.d{aspect-ratio:1;border:0;border-radius:12px;padding:0;position:relative}
+.d.h{background:var(--soft);color:var(--red)}
+.d.t{box-shadow:inset 0 0 0 2px var(--gold)}
+.d.ok{background:var(--red);color:var(--bg)}
+.d.ok:after{content:"✓";position:absolute;right:4px;bottom:0;font-size:10px}
+.d.goal{text-decoration:underline 3px var(--gold);text-underline-offset:5px}
+.d:disabled{opacity:.3;cursor:default}
+.note{color:var(--mute);font-size:13px;margin-top:12px}
+.row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px}
+</style></head><body>
+<header>
+<svg viewBox="0 0 80 62" aria-hidden="true"><path d="M6 8l34 16L74 8M6 24l34 16 34-16M6 40l34 16 34-16"/></svg>
+<h1>เส้นทางสู่วันติดยศ<br>นักเรียนนายสิบตำรวจนครบาล</h1>
+<div id="clock">--:--:--</div><p id="today"></p>
+</header>
+<main>
+<section class="big"><span id="nname"></span><b id="ndays"></b><span>วัน</span><div class="lv" id="nlive"></div></section>
+<section class="big"><span>เหลืออีกถึงวันจบ 30 มิ.ย. 2570</span><b id="final"></b><span>วัน</span><div class="lv" data-t="2027-06-30"></div><p id="since"></p></section>
+<h2>เป้าหมายระหว่างทาง</h2><ol id="road"></ol>
+<h2>ติ๊กทีละวัน</h2>
+<div class="cal">
+<div class="nav"><button id="prev" aria-label="เดือนก่อน">‹</button><strong id="month"></strong><button id="next" aria-label="เดือนถัดไป">›</button></div>
+<div class="g" id="grid"></div>
+<div class="row"><span id="done"></span><button id="all">ติ๊กวันที่ผ่านมาทั้งหมด</button><button id="edit" aria-pressed="false">แก้วันหยุด</button></div>
+</div>
+<p class="note">แตะวันที่ผ่านแล้วหรือวันนี้เพื่อติ๊ก วันสีอ่อนคือวันหยุด ขีดเส้นใต้สีทองคือวันเป้าหมาย ถ้าโรงเรียนหยุดหรือฝึกไม่ตรง ให้กด “แก้วันหยุด” แล้วแตะวันนั้น ตัวเลขจะคำนวณใหม่ทันที</p>
+<p class="note">จำนวนวันเริ่มนับจากพรุ่งนี้จนถึงวันเป้าหมาย “ไม่รวมวันหยุด” คือตัดเสาร์ อาทิตย์ และวันหยุดราชการ</p>
+</main>
+<script>
+const G=[['2027-01-06','จบการฝึกแบบฝึกตำรวจ'],['2027-02-26','หมดวิชาวิทย์กีฬา'],['2027-04-07','เริ่มฝึกงาน'],['2027-05-07','จบฝึกงาน'],['2027-05-28','รุ่นน้อง นครบาล98 มา'],['2027-06-30','จบการศึกษา ติดยศ']];
+const HOL=['2026-07-28','2026-07-29','2026-07-30','2026-08-12','2026-10-13','2026-10-23','2026-12-07','2026-12-10','2026-12-31','2027-01-01','2027-02-22','2027-04-06','2027-04-13','2027-04-14','2027-04-15','2027-05-04','2027-05-20','2027-06-03'];
+const $=id=>document.getElementById(id),KEY='police-road';
+let S={ok:{},h:{}};try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const D=s=>new Date(s+'T00:00:00Z'),iso=d=>d.toISOString().slice(0,10);
+const now=()=>iso(new Date(Date.now()+252e5));
+const isH=s=>S.h[s]??([0,6].includes(D(s).getUTCDay())||HOL.includes(s));
+const th=(s,o)=>D(s).toLocaleDateString('th-TH',{timeZone:'UTC',...o});
+const long={day:'numeric',month:'long',year:'numeric'};
+function count(to){let all=0,work=0,d=D(now());while(iso(d)<to){d.setUTCDate(d.getUTCDate()+1);all++;if(!isH(iso(d)))work++}return[all,work]}
+let M=D(now().slice(0,7)+'-01'),edit=false,day;
+function render(){
+day=now();
+$('today').textContent=th(day,{weekday:'long',...long});
+$('final').textContent=count(G[5][0])[0];
+const gone=Math.round((D(day)-D('2026-07-01'))/864e5)+1;
+$('since').textContent=`เข้าเรียน 1 ก.ค. 2569 มาแล้ว ${gone} วัน จากทั้งหมด 365 วัน (${Math.min(100,Math.round(gone/3.65))}%)`;
+const nx=G.findIndex(g=>g[0]>=day);
+$('road').innerHTML=G.map((g,i)=>{const[a,w]=count(g[0]),past=g[0]<day;
+return `<li class="${past?'past':i==nx?'next':''}"><i></i><strong>${g[1]}</strong><small>${th(g[0],long)}</small><div class="n">${past?'<span>ผ่านแล้ว ✓</span>':g[0]==day?'<span>วันนี้แล้ว!</span>':`<span><b>${a}</b>วันรวมวันหยุด</span><span><b>${w}</b>ไม่รวมวันหยุด</span>`}</div>${g[0]>day?`<div class="lv" data-t="${g[0]}"></div>`:''}</li>`}).join('');
+const t=G.find(g=>g[0]>=day)||G[5];
+$('nname').textContent='เป้าหมายถัดไป: '+t[1];$('ndays').textContent=count(t[0])[0];$('nlive').dataset.t=t[0];
+const y=M.getUTCFullYear(),m=M.getUTCMonth(),ym=iso(M).slice(0,7),len=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+$('month').textContent=th(iso(M),{month:'long',year:'numeric'});
+let h=['อา','จ','อ','พ','พฤ','ศ','ส'].map(x=>`<em>${x}</em>`).join('')+'<span></span>'.repeat(M.getUTCDay());
+for(let i=1;i<=len;i++){const s=ym+'-'+String(i).padStart(2,'0');
+h+=`<button class="d ${isH(s)?'h':''} ${s==day?'t':''} ${S.ok[s]?'ok':''} ${G.some(g=>g[0]==s)?'goal':''}" data-s="${s}" aria-label="${th(s,long)}" ${!edit&&s>day?'disabled':''}>${i}</button>`}
+$('grid').innerHTML=h;
+$('done').textContent='ติ๊กแล้ว '+Object.keys(S.ok).length+' วัน';
+live();
+$('prev').disabled=ym<='2026-07';$('next').disabled=ym>='2027-06';
+}
+$('grid').onclick=e=>{const s=e.target.dataset.s;if(!s)return;if(edit)S.h[s]=!isH(s);else S.ok[s]?delete S.ok[s]:S.ok[s]=1;save();render()};
+$('edit').onclick=e=>{edit=!edit;e.target.setAttribute('aria-pressed',edit);e.target.textContent=edit?'เสร็จสิ้น':'แก้วันหยุด';render()};
+$('all').onclick=()=>{for(let d=D('2026-07-01');iso(d)<now();d.setUTCDate(d.getUTCDate()+1))S.ok[iso(d)]=1;save();render()};
+$('prev').onclick=()=>{M.setUTCMonth(M.getUTCMonth()-1);render()};
+$('next').onclick=()=>{M.setUTCMonth(M.getUTCMonth()+1);render()};
+function tick(){
+$('clock').textContent=new Date().toLocaleTimeString('en-GB',{timeZone:'Asia/Bangkok'});
+if(now()!=day)render();
+live();
+}
+function live(){document.querySelectorAll('[data-t]').forEach(e=>{const t=Math.max(0,Math.floor((Date.parse(e.dataset.t+'T00:00:00+07:00')-Date.now())/1000));
+e.textContent=`นับสด ${Math.floor(t/86400)} วัน ${Math.floor(t/3600)%24} ชม. ${Math.floor(t/60)%60} นาที ${t%60} วินาที`})}
+render();tick();setInterval(tick,1000);
+</script></body></html>
